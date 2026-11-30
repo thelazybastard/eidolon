@@ -22,5 +22,11 @@ def verify_dir(directory) -> bool:
 def scan_dir(directory) -> None:
     pass
 
+def confirm_deletion(filepath) -> bool:
+    return False
+
+def delete_file(filepath) -> None:
+    pass
+
 if __name__ == "__main__":
     main()
