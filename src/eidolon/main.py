@@ -5,14 +5,21 @@ def main() -> None:
 
     if len(args) != 2:
         print("Usage: python main.py directory")
+        sys.exit(1)
+
+    directory = args[1]
+
+    if not verify_dir(directory):
+        print("Directory cannot be accessed!")
         exit(1)
 
-    # try invoking scan_dir function and pass in dir name
-    # except dir not found then print dir not found
+    scan_dir(directory)
 
-    print("Test")
 
-def scan_dir() -> None:
+def verify_dir(directory) -> bool:
+    return False
+
+def scan_dir(directory) -> None:
     pass
 
 if __name__ == "__main__":
