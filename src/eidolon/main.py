@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 def main() -> None:
     args = sys.argv
@@ -7,19 +8,22 @@ def main() -> None:
         print("Usage: python main.py directory")
         sys.exit(1)
 
-    directory = args[1]
+    directory = Path.cwd() if args[1] == "." else Path(args[1])
 
     if not verify_dir(directory):
         print("Directory cannot be accessed!")
         exit(1)
+    else:
+        print("Found directory")
+        print("Beginning operation...")
 
     scan_dir(directory)
 
 
-def verify_dir(directory) -> bool:
-    return False
+def verify_dir(directory: Path) -> bool:
+    return directory.is_dir()
 
-def scan_dir(directory) -> None:
+def scan_dir(directory: Path) -> None:
     pass
 
 def confirm_deletion(filepath) -> bool:
