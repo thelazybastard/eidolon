@@ -35,8 +35,6 @@ def scan_dir(directory: Path) -> None:
         else:
             hashes.append(hash)
 
-    print(hashes)
-
 def confirm_deletion(filepath: Path) -> bool:
     while True:
         response = input(f"Found duplicate: {filepath}. Would you like to delete? (y/n): ").lower()
@@ -48,7 +46,7 @@ def confirm_deletion(filepath: Path) -> bool:
             continue
 
 def delete_file(filepath: Path) -> None:
-    pass
+    filepath.unlink()
 
 if __name__ == "__main__":
     main()
