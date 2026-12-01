@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+import hashlib
 
 def main() -> None:
     args = sys.argv
@@ -24,12 +25,20 @@ def verify_dir(directory: Path) -> bool:
     return directory.is_dir()
 
 def scan_dir(directory: Path) -> None:
-    pass
+    hashes = []
 
-def confirm_deletion(filepath) -> bool:
+    for item in directory.rglob("*"):
+        hash = hashlib.sha256(str(item).encode("utf-8")).hexdigest()
+        if hash in hashes:
+            if (confirm_deletion(item)):
+                delete_file(item)
+        else:
+            hashes.append(hash)
+
+def confirm_deletion(filepath: Path) -> bool:
     return False
 
-def delete_file(filepath) -> None:
+def delete_file(filepath: Path) -> None:
     pass
 
 if __name__ == "__main__":
