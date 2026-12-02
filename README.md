@@ -11,5 +11,5 @@ python script that checks folder recursively for duplicate files via their hash 
 
 ## Credits and Third Party Licenses
 
-- (uv)[https://github.com/astral-sh/uv/blob/main/LICENSE-MIT]
-- (Python)[https://www.python.org/]
+- [uv](https://github.com/astral-sh/uv/blob/main/LICENSE-MIT)
+- [Python](https://www.python.org/)
