@@ -37,7 +37,7 @@ def scan_dir(directory: Path) -> None:
 
 def confirm_deletion(filepath: Path) -> bool:
     while True:
-        response = input(f"Found duplicate: {filepath}. Would you like to delete? (y/n): ").lower()
+        response = input(f"Found duplicate: {filepath}. Would you like to delete? (y/n): ").lower().strip()
         if response == "y":
             return True
         elif response == "n":
